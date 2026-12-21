@@ -1,0 +1,9 @@
+{
+  "name": "Torkq — Enterprise AI Security & Governance",
+  "short_name": "Torkq",
+  "description": "AI security gateway for PII redaction, prompt-injection defense, policy enforcement, and audit logging across 100+ AI providers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111716",
+  "theme_color": "#8AD7CF"
+}

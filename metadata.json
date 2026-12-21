@@ -1,0 +1,6 @@
+{
+  "name": "Torkq",
+  "description": "Your AI. Your Data. Your Rules. Torkq sits between your organisation and AI providers to protect sensitive data, enforce policies, and deliver complete AI visibility.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
