@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { TorkqMark } from './TorkqLogo';
 import { ArchitectureSection } from './ArchitectureSection';
+import { EndpointDetectionSection } from './EndpointDetectionSection';
 import { DeploymentShowcase } from './DeploymentShowcase';
 import PlushDeskFaq from './PlushDeskFaq';
 
@@ -26,82 +27,87 @@ interface LandingSectionsProps {
 
 const PLATFORM_MODULES = [
   {
-    id: 'ai-gateway',
+    id: 'endpoint-discovery',
     index: '01',
-    name: 'AI Gateway',
+    name: 'Endpoint Discovery',
     icon: Network,
-    summary: 'Intercept and route AI requests through a centralised security layer.',
-    stage: 'Ingress & Routing Layer',
+    summary:
+      'Identify AI applications, agents, and SDK-based programs running on an endpoint and track their activity.',
+    stage: 'Process & Network Tracking',
     capabilities: [
-      'Proxy API calls and workspace traffic without modifying application logic',
-      'Normalise request schemas and headers across external and private model endpoints',
-      'Apply consistent authentication, rate controls, and fail-safe routing policies',
+      'Detect desktop AI applications, autonomous agents, and SDK-based programs on devices',
+      'Track running processes and outbound network connections tied to AI workloads',
+      'Attribute activity back to the originating application for administrator visibility',
     ],
   },
   {
-    id: 'data-protection',
+    id: 'sentinel-engine',
     index: '02',
-    name: 'Data Protection Engine',
+    name: 'Local Sentinel Engine',
     icon: ShieldCheck,
     summary:
-      'Detect, classify and redact sensitive information using NER and configurable detection rules.',
-    stage: 'Inline Entity Inspection',
+      'Inspect supported, intercepted AI request content locally for sensitive information before it leaves the device.',
+    stage: 'On-Device Content Inspection',
     capabilities: [
-      'Combine Named Entity Recognition (NER) with custom regex and dictionary classifiers',
-      'Mask PII, credentials, financial identifiers, and proprietary terminology before egress',
-      'Support deterministic pseudonymisation or full redaction depending on data sensitivity',
+      'Check request content for personal data, credentials, and other sensitive fields locally',
+      'Evaluate content on the endpoint before payloads travel to external AI services',
+      'Apply policy decisions consistently across supported intercepted requests',
     ],
   },
   {
-    id: 'threat-detection',
+    id: 'request-interception',
     index: '03',
-    name: 'Threat Detection',
+    name: 'Request Interception & Capture',
     icon: ShieldAlert,
-    summary: 'Inspect interactions for prompt injection and potentially malicious instructions.',
-    stage: 'Prompt & Response Analysis',
+    summary:
+      'Record rich context for supported, intercepted AI requests—including prompts, responses, tokens, and tool calls.',
+    stage: 'Interaction Telemetry',
     capabilities: [
-      'Identify direct and indirect prompt injection attempts embedded in user or document text',
-      'Detect system-prompt extraction, jailbreak patterns, and policy-evasion framing',
-      'Inspect model responses for unsafe disclosures or anomalous instruction execution',
+      'Record the originating application, AI provider, and selected model per request',
+      'Capture prompt and response content along with token usage metrics',
+      'Log tool calls and tool results when available from the intercepted interaction',
     ],
   },
   {
     id: 'policy-engine',
     index: '04',
-    name: 'Policy Engine',
+    name: 'Policy Enforcement',
     icon: SlidersHorizontal,
-    summary: 'Enforce organisational rules governing AI usage, data handling and model access.',
-    stage: 'Decision & Enforcement',
+    summary:
+      'Apply policy after Sentinel checks content to allow requests, mask sensitive values, or block egress.',
+    stage: 'Allow · Mask · Block',
     capabilities: [
-      'Define granular allow, flag, redact, and block actions by team, role, or model',
-      'Restrict regulated data categories to approved internal or zero-retention endpoints',
-      'Version, test, and roll out policy updates centrally without endpoint reconfiguration',
+      'Allow compliant AI requests to proceed without interrupting endpoint workflows',
+      'Mask sensitive personal data or credentials before they leave the device',
+      'Block disallowed requests locally when content violates organizational policy',
     ],
   },
   {
     id: 'provider-management',
     index: '05',
-    name: 'Provider Management',
+    name: 'Provider & Model Visibility',
     icon: Server,
-    summary: 'Manage supported AI providers through a unified integration layer.',
-    stage: 'Multi-Provider Control',
+    summary:
+      'See which external and self-hosted AI providers and models are used across endpoints.',
+    stage: 'Multi-Provider Oversight',
     capabilities: [
-      'Connect OpenAI, Anthropic, Google Gemini, Azure OpenAI, and private endpoints in one catalog',
-      'Centralise provider credentials, model allowlists, and regional endpoint routing',
-      'Switch or add model providers without rewriting downstream security controls',
+      'Track usage across OpenAI, Anthropic, Google Gemini, Azure AI, and self-hosted endpoints',
+      'Correlate originating applications with provider endpoints, models, and token usage',
+      'Manage supported integrations through one unified security control layer',
     ],
   },
   {
-    id: 'audit-intelligence',
+    id: 'central-dashboard',
     index: '06',
-    name: 'Audit & Intelligence',
+    name: 'Central Admin Dashboard',
     icon: Database,
-    summary: 'Maintain searchable records of interactions, detection results and policy decisions.',
-    stage: 'Observability & Records',
+    summary:
+      'Report endpoint activity and security events to a centralized workspace for administrators.',
+    stage: 'Centralized Admin Workspace',
     capabilities: [
-      'Capture structured interaction traces including actor, provider, entities, and decision',
-      'Filter and export evidence packages for internal security reviews and external audits',
-      'Stream structured security events into existing SIEM and incident-response tooling',
+      'Consolidate AI activity logs and Sentinel security events in one admin dashboard',
+      'Give administrators visibility across originating apps, models, tokens, and policy actions',
+      'Report activity and security events from endpoints to a centralized dashboard',
     ],
   },
 ];
@@ -119,56 +125,56 @@ const SOLUTIONS_DATA: Record<
 > = {
   dlp: {
     label: 'Data Loss Prevention',
-    heading: 'Stop sensitive data before prompts leave your perimeter',
+    heading: 'Check sensitive content locally before requests leave the device',
     summary:
-      'Inspect every prompt and response inline, redacting regulated fields and secrets locally before traffic reaches external AI models.',
+      'Torkq’s local Sentinel engine checks supported, intercepted AI requests for personal data and credentials, then applies policy to allow, mask, or block them.',
     points: [
-      'Detect PII, API keys, financial data, and custom proprietary terms',
-      'Mask sensitive values locally and restore authorised tokens on return',
-      'Apply one consistent ruleset across external APIs and local models',
+      'Detect personal data and credentials inside supported, intercepted requests',
+      'Mask sensitive values locally before they leave the endpoint or block the request',
+      'Report triggered security events straight to the central admin dashboard',
     ],
-    ruleTitle: 'Policy Snapshot · Data Protection',
+    ruleTitle: 'Policy Snapshot · Local Sentinel',
     rules: [
-      { label: 'Detects', value: 'PII, credentials, payment data, custom regex' },
-      { label: 'Action', value: 'Redact locally → restore on return' },
-      { label: 'Applies to', value: 'Outbound prompts & inbound responses' },
-      { label: 'Logged', value: 'Entity type, actor ID, rule decision' },
+      { label: 'Checks', value: 'Personal data, credentials, sensitive content' },
+      { label: 'Action', value: 'Allow, mask before egress, or block' },
+      { label: 'Runs on', value: 'Local Sentinel engine on the endpoint' },
+      { label: 'Reported', value: 'Security events sent to central dashboard' },
     ],
   },
   shadow: {
     label: 'Shadow AI',
-    heading: 'Bring unmanaged AI usage under one governed gateway',
+    heading: 'Identify AI apps, agents, and SDKs running across your endpoints',
     summary:
-      'Route employee and application AI traffic through centrally managed endpoints so security keeps visibility without blocking adoption.',
+      'Track processes and network connections from AI applications, agents, and SDK-based programs so administrators see how AI is actually used.',
     points: [
-      'Consolidate access across 100+ cloud, enterprise, and local models',
-      'Enforce model allowlists and team-level policies from one control plane',
-      'Automatically route sensitive workloads to approved private endpoints',
+      'Identify AI applications, agents, and SDK-based programs running on endpoints',
+      'Track associated processes and outbound network connections continuously',
+      'Report discovered activity to a centralized administrator workspace',
     ],
-    ruleTitle: 'Policy Snapshot · Provider Control',
+    ruleTitle: 'Policy Snapshot · Endpoint Discovery',
     rules: [
-      { label: 'Detects', value: 'Unapproved models or direct API calls' },
-      { label: 'Action', value: 'Route to approved provider or block' },
-      { label: 'Applies to', value: 'Employee tools & internal applications' },
-      { label: 'Logged', value: 'Provider inventory, caller, policy action' },
+      { label: 'Identifies', value: 'AI apps, agents, SDK-based programs' },
+      { label: 'Tracks', value: 'Processes and network connections' },
+      { label: 'Visibility', value: 'Originating app, provider, and model' },
+      { label: 'Reported', value: 'Centralized dashboard for administrators' },
     ],
   },
   compliance: {
-    label: 'Instant Auditing & Trace',
-    heading: 'Tamper-proof audit logs and instant traces for every AI request',
+    label: 'Request Auditing & Trace',
+    heading: 'Detailed records for supported, intercepted AI requests',
     summary:
-      'Inspect every prompt decision, PII toggle, and model route with tamper-proof records ready for security reviews.',
+      'Capture structured interaction telemetry—originating app, provider and model, prompt and response, token usage, and tool calls or results when available.',
     points: [
-      'Tamper-proof logs capture user, provider, rule match, and policy outcome automatically',
-      'Toggle PII, PCI, and custom data-residency rules per team with one click',
-      'Search instant traces or stream structured logs straight to your existing SIEM',
+      'Record originating application, provider, model, prompt, response, and token usage',
+      'Capture tool calls and tool results when available in supported requests',
+      'Report activity and Sentinel policy events to administrators in one dashboard',
     ],
-    ruleTitle: 'Policy Snapshot · Custom Policies & Trace',
+    ruleTitle: 'Policy Snapshot · Activity & Telemetry',
     rules: [
-      { label: 'Controls', value: 'PII & PCI toggles · Custom rules' },
-      { label: 'Audit log', value: 'Tamper-proof trace per interaction' },
-      { label: 'Applies to', value: 'Cloud, self-hosted VPC, and hybrid' },
-      { label: 'Export', value: 'Instant search & SIEM stream' },
+      { label: 'Captures', value: 'App, provider, model, prompt & response' },
+      { label: 'Telemetry', value: 'Token usage & tool calls/results when available' },
+      { label: 'Controls', value: 'Sentinel allow, mask, or block outcome' },
+      { label: 'Dashboard', value: 'Centralized admin reporting' },
     ],
   },
 };
@@ -364,6 +370,9 @@ export function LandingSections({
           </div>
         </div>
       </section>
+
+      {/* 2A. ENDPOINT AI DETECTION & SHADOW AI DEFENSE */}
+      <EndpointDetectionSection onOpenModal={onOpenModal} />
 
       {/* 2B. LOGICAL ARCHITECTURE SECTION */}
       <ArchitectureSection />

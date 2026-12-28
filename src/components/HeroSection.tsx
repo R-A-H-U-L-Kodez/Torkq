@@ -65,8 +65,9 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
         </h1>
 
         <p className="hero-enter hero-enter-delay-2 mt-4 sm:mt-5 max-w-2xl mx-auto text-sm sm:text-[15.5px] leading-relaxed text-[#A5BDB3]">
-          Torkq protects the space between your team and AI tools. Catch sensitive data, block
-          harmful prompts, apply your rules, and see every AI request clearly.
+          Torkq identifies AI apps, agents, and SDK programs on endpoints, inspects supported
+          requests with its local Sentinel engine, and reports activity and security events to one
+          central dashboard.
         </p>
 
         {/* Primary & Secondary Hero CTAs */}
@@ -90,15 +91,15 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
 
         {/* Technical Identifiers */}
         <div className="hero-enter hero-enter-delay-4 mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-[13px] text-[#9BB5AA]">
-          <span>Multi-provider AI security</span>
+          <span>Endpoint AI discovery</span>
           <span aria-hidden="true" className="text-[#B9F54B]/50">
             ·
           </span>
-          <span>Policy-based inspection</span>
+          <span>Local Sentinel engine</span>
           <span aria-hidden="true" className="text-[#B9F54B]/50">
             ·
           </span>
-          <span>Centralised audit logging</span>
+          <span>Central admin dashboard</span>
         </div>
       </div>
 

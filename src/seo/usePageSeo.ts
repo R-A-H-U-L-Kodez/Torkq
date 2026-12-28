@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { getJournalArticleBySlug } from '../data/journal';
 
-export type PageKey = 'home' | 'journal' | 'about';
+export type PageKey = 'home' | 'journal' | 'about' | 'leads' | 'notfound';
 
 interface SeoRouteInput {
   page: PageKey;
@@ -10,7 +10,7 @@ interface SeoRouteInput {
 
 const DEFAULT_TITLE = 'Torkq — Enterprise AI Security & Governance';
 const DEFAULT_DESCRIPTION =
-  'AI security gateway for PII redaction, prompt-injection defense, policy enforcement, and audit logging across 100+ AI providers.';
+  'Torkq identifies AI apps, agents, and SDKs on endpoints, inspects supported requests locally with Sentinel, and reports events to a central dashboard.';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -120,6 +120,30 @@ export function usePageSeo({ page, articleSlug }: SeoRouteInput) {
           url: `${origin}/`,
         },
       };
+    } else if (page === 'leads') {
+      title = 'Demo Requests Sheet — Torkq';
+      description = 'Connect Google Sheets to record and review Torkq demo requests.';
+      canonicalPath = '/leads';
+      ogType = 'website';
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Demo Requests Sheet — Torkq',
+        description,
+        url: `${origin}/leads`,
+      };
+    } else if (page === 'notfound') {
+      title = 'Page Not Found (404) — Torkq';
+      description = 'The page you requested could not be found. Return to Torkq to explore endpoint AI discovery, Sentinel inspection, and central governance.';
+      canonicalPath = '/';
+      ogType = 'website';
+      jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Page Not Found — Torkq',
+        description,
+        url: `${origin}/`,
+      };
     } else {
       jsonLd = {
         '@context': 'https://schema.org',
@@ -143,6 +167,11 @@ export function usePageSeo({ page, articleSlug }: SeoRouteInput) {
     document.title = title;
     upsertCanonical(canonicalUrl);
     upsertMeta('name', 'description', description);
+    upsertMeta(
+      'name',
+      'robots',
+      page === 'notfound' || page === 'leads' ? 'noindex, nofollow' : 'index, follow'
+    );
     upsertMeta('property', 'og:type', ogType);
     upsertMeta('property', 'og:site_name', 'Torkq');
     upsertMeta('property', 'og:title', title);

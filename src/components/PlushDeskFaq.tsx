@@ -28,20 +28,20 @@ const EMAIL = "enterprise@torkq.com"
 
 const DEFAULT_ITEMS: PlushFaqItem[] = [
   {
-    q: "Which AI models and tools are supported?",
-    a: "OpenAI, Anthropic, Google Gemini, AWS Bedrock, Azure OpenAI, and private internal models—alongside employee browser AI workspaces.",
+    q: "How do administrators monitor AI activity?",
+    a: "Activity and security events captured by Torkq and its local Sentinel engine can be reported to a central dashboard so administrators can review originating apps, models, usage, and policy outcomes in one place.",
   },
   {
-    q: "What happens when sensitive data appears in a prompt?",
-    a: "Torkq detects sensitive fields like personal details, credentials, and internal data, then masks, redacts, or blocks them before the request leaves your environment.",
+    q: "What can Torkq detect and record on an endpoint?",
+    a: "Torkq identifies AI applications, agents, and SDK-based programs running on an endpoint and tracks their processes and network connections. For supported, intercepted AI requests, it can record the originating application, provider and model, prompt and response, token usage, and tool calls or results when available.",
   },
   {
-    q: "Can Torkq run inside our own cloud environment?",
-    a: "Yes. You can deploy Torkq as a managed cloud service, self-hosted inside your own AWS, GCP, or Azure VPC, or in a hybrid setup.",
+    q: "How does the local Sentinel engine handle sensitive data?",
+    a: "Sentinel checks request content locally for sensitive information such as personal data and credentials, then applies policy to allow the request, mask sensitive values before they leave the device, or block it.",
   },
   {
     q: "How quickly can we get started with a pilot?",
-    a: "Managed cloud pilots can be up and running in under a day, while self-hosted VPC deployments typically take about one sprint.",
+    a: "Managed cloud pilots can be up and running in under a day, while self-hosted VPC or hybrid deployments typically take about one sprint.",
   },
 ]
 

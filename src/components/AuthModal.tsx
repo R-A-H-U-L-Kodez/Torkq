@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ExternalLink, Loader2, X } from 'lucide-react';
 import { TorkqMark } from './TorkqLogo';
+import { getAccessToken } from '../lib/googleAuth';
+import {
+  appendDemoRequests,
+  enqueuePendingRequest,
+  loadSheetConfig,
+  type DemoRequestEntry,
+} from '../lib/demoSheet';
 
 interface AuthModalProps {
   open: boolean;
@@ -8,6 +15,7 @@ interface AuthModalProps {
   selectedPlan?: string;
   onClose: () => void;
   onSwitchMode: (mode: 'demo' | 'signin') => void;
+  onOpenLeads?: () => void;
 }
 
 export function AuthModal({
@@ -15,7 +23,7 @@ export function AuthModal({
   mode,
   selectedPlan,
   onClose,
-  onSwitchMode,
+  onOpenLeads,
 }: AuthModalProps) {
   const [fullName, setFullName] = useState('');
   const [company, setCompany] = useState('');
@@ -25,11 +33,15 @@ export function AuthModal({
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [savedToSheetUrl, setSavedToSheetUrl] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
     setError(null);
     setSubmitted(false);
+    setIsSubmitting(false);
+    setSavedToSheetUrl(null);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
@@ -44,7 +56,7 @@ export function AuthModal({
 
   if (!open) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setError('Please enter a valid work email address.');
@@ -58,7 +70,47 @@ export function AuthModal({
       setError('Password must be at least 8 characters.');
       return;
     }
+
     setError(null);
+
+    if (mode === 'demo') {
+      const entry: DemoRequestEntry = {
+        id: `req-${Date.now()}`,
+        submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC',
+        fullName: fullName.trim(),
+        company: company.trim(),
+        email: email.trim(),
+        deploymentModel,
+        teamSize,
+        selectedPlan: selectedPlan || '',
+      };
+
+      const token = getAccessToken();
+      const sheetConfig = loadSheetConfig();
+
+      if (token && sheetConfig) {
+        setIsSubmitting(true);
+        try {
+          await appendDemoRequests(token, sheetConfig, [entry]);
+          setSavedToSheetUrl(sheetConfig.spreadsheetUrl);
+          window.dispatchEvent(new Event('torkq-demo-requests-updated'));
+          setSubmitted(true);
+        } catch {
+          enqueuePendingRequest(entry);
+          setSavedToSheetUrl(null);
+          window.dispatchEvent(new Event('torkq-demo-requests-updated'));
+          setSubmitted(true);
+        } finally {
+          setIsSubmitting(false);
+        }
+        return;
+      }
+
+      enqueuePendingRequest(entry);
+      setSavedToSheetUrl(null);
+      window.dispatchEvent(new Event('torkq-demo-requests-updated'));
+    }
+
     setSubmitted(true);
   };
 
@@ -95,7 +147,7 @@ export function AuthModal({
 
         {submitted ? (
           <div className="py-4">
-            <div className="w-11 h-11 rounded-full bg-[#EDF7F5] text-[#0E7C74] flex items-center justify-center mb-4">
+            <div className="w-11 h-11 rounded-full bg-[#EFF9DD] text-[#051F16] flex items-center justify-center mb-4">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <h3 id="torkq-modal-title" className="text-xl font-semibold text-[#111716]">
@@ -106,13 +158,45 @@ export function AuthModal({
                 ? `Thank you${fullName ? `, ${fullName}` : ''}. A Torkq security engineer will reach out to ${email} within one business day to schedule your walkthrough.`
                 : `Signed in as ${email}. Your Torkq AI governance console is ready.`}
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 w-full py-3 rounded-xl bg-[#111716] text-[#FAF7F2] text-sm font-semibold hover:bg-[#24302E] transition-colors"
-            >
-              Return to Torkq
-            </button>
+            {mode === 'demo' && (
+              <p className="mt-3 text-xs text-[#4A5E56]">
+                {savedToSheetUrl
+                  ? 'Saved directly to your connected Google Sheet.'
+                  : 'Queued locally. Connect Google Sheets to sync all demo requests into a spreadsheet.'}
+              </p>
+            )}
+            <div className="mt-6 flex flex-col gap-2.5">
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full py-3 rounded-xl bg-[#051F16] text-[#B9F54B] text-sm font-semibold hover:bg-[#0B3325] transition-colors"
+              >
+                Return to Torkq
+              </button>
+              {mode === 'demo' && savedToSheetUrl && (
+                <a
+                  href={savedToSheetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[#E2EBE6] text-[#0D1E17] text-xs font-semibold hover:bg-[#F5F8F6] transition-colors"
+                >
+                  <span>Open Google Sheet</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {mode === 'demo' && onOpenLeads && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenLeads();
+                  }}
+                  className="w-full py-2 text-xs font-medium text-[#153D2C] hover:underline"
+                >
+                  Open Demo Requests Sheet
+                </button>
+              )}
+            </div>
           </div>
         ) : (
           <>
@@ -242,38 +326,22 @@ export function AuthModal({
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl torkq-gradient-surface text-[#111716] text-sm font-semibold transition-all"
+                disabled={isSubmitting}
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#051F16] hover:bg-[#0B3325] text-[#B9F54B] text-sm font-semibold transition-colors disabled:opacity-60"
               >
-                <span>{mode === 'demo' ? 'Request a Demo' : 'Sign In'}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Submitting…</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{mode === 'demo' ? 'Request a Demo' : 'Sign In'}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </>
+                )}
               </button>
             </form>
-
-            <div className="mt-5 pt-4 border-t border-[#D4E6E2] text-center text-xs text-[#526460]">
-              {mode === 'demo' ? (
-                <>
-                  Already using Torkq?{' '}
-                  <button
-                    type="button"
-                    onClick={() => onSwitchMode('signin')}
-                    className="font-semibold text-[#111716] hover:underline"
-                  >
-                    Sign In
-                  </button>
-                </>
-              ) : (
-                <>
-                  Want a guided walkthrough?{' '}
-                  <button
-                    type="button"
-                    onClick={() => onSwitchMode('demo')}
-                    className="font-semibold text-[#111716] hover:underline"
-                  >
-                    Request a Demo
-                  </button>
-                </>
-              )}
-            </div>
           </>
         )}
       </div>

@@ -185,41 +185,41 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
   {
     initials: 'RB',
     name: 'Rahul B',
-    role: 'CISO',
+    role: 'Executive Chairman',
     credentials:
-      'Leads enterprise security strategy, AI governance frameworks, and threat risk posture across regulated customer deployments.',
-    focus: 'Security Governance · Risk & Defense',
-    linkedin: 'https://linkedin.com/company/torkq',
+      'Guides long-term company direction, executive oversight, and strategic AI governance initiatives across enterprise deployments.',
+    focus: 'Leadership · Strategy & Governance',
+    linkedin: 'https://www.linkedin.com/company/torkq',
     avatarUrl: '/assets/aistudio/0a1ef191-be64-4ff8-b4c5-c72c7fd1b57f_3ca3faba.jpg',
   },
   {
     initials: 'DK',
     name: 'Deepakumar',
-    role: 'CEO',
+    role: 'Chief Executive Officer',
     credentials:
       'Leads company vision, product direction, and enterprise customer growth across global regulated industries.',
     focus: 'Strategy · Product & Growth',
-    linkedin: 'https://linkedin.com/company/torkq',
+    linkedin: 'https://www.linkedin.com/company/torkq',
     avatarUrl: '/assets/aistudio/deepakumar_framed.jpg',
   },
   {
     initials: 'SS',
     name: 'Sanjay S',
-    role: 'COO',
+    role: 'Chief Operating Officer',
     credentials:
       'Oversees enterprise operations, compliance alignment, and customer delivery across cloud and VPC environments.',
     focus: 'Operations · Compliance & Delivery',
-    linkedin: 'https://linkedin.com/company/torkq',
+    linkedin: 'https://www.linkedin.com/company/torkq',
     avatarUrl: '/assets/aistudio/b4c2342e-60f0-40c1-a5af-16bbdc9ca67d_0bd0f7a2.jpg',
   },
   {
     initials: 'LR',
     name: 'Lebi Raja',
-    role: 'CTO',
+    role: 'Chief Technology Officer',
     credentials:
       'Architects the low-latency inline proxy runtime, deterministic PII vaulting engine, and prompt-injection defense pipeline.',
     focus: 'Systems Architecture · Threat Detection',
-    linkedin: 'https://linkedin.com/company/torkq',
+    linkedin: 'https://www.linkedin.com/company/torkq',
     avatarUrl: '/assets/aistudio/lebi_framed.jpg',
   },
 ];
@@ -516,9 +516,9 @@ export function AboutPage({
                 </span>
               </h1>
               <p className="mt-5 text-base sm:text-[17px] text-[#B5CCC2] leading-relaxed max-w-lg">
-                We’re security and systems engineers who refused the choice between banning AI and
-                leaking regulated data—so we built the inline layer that makes adoption safe by
-                default.
+                Torkq identifies AI apps, agents, and SDK programs on endpoints, inspects supported
+                requests locally with Sentinel, and reports activity and security events to a
+                central dashboard for administrators.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -784,9 +784,9 @@ export function AboutPage({
               </div>
 
               <p className="mt-6 text-[15px] sm:text-[16.5px] text-[#B5CCC2] leading-[1.72] max-w-[440px] mx-auto">
-                We make enterprise AI adoption safe by default—giving security and platform teams
-                deterministic inline control over every prompt, tool call, and model response so
-                organizations ship faster without exposing regulated data.
+                Torkq gives administrators endpoint-to-dashboard visibility into AI applications,
+                agents, and SDKs—using its local Sentinel engine to allow, mask, or block sensitive
+                data before it leaves the device.
               </p>
             </div>
           </motion.div>

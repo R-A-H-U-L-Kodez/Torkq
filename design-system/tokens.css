@@ -1,0 +1,57 @@
+/* Torkq Design System Tokens */
+:root {
+  /* Typography */
+  --torkq-font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --torkq-font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --torkq-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Forest Green Brand Palette */
+  --torkq-forest-950: #041711;
+  --torkq-forest-925: #051F16;
+  --torkq-forest-900: #062118;
+  --torkq-forest-850: #08291E;
+  --torkq-forest-800: #0B3325;
+  --torkq-forest-700: #114A36;
+  --torkq-forest-600: #153D2C;
+
+  /* Lime Accent Palette */
+  --torkq-lime-300: #CCFA75;
+  --torkq-lime-400: #B9F54B;
+  --torkq-lime-500: #A3E635;
+  --torkq-lime-tint: #D9F99D;
+  --torkq-lime-soft: #EFF9DD;
+
+  /* Light Surfaces & Borders */
+  --torkq-surface-white: #FFFFFF;
+  --torkq-surface-light: #FAFDFB;
+  --torkq-surface-muted: #F7FAF8;
+  --torkq-surface-soft: #F5F8F6;
+  --torkq-surface-ice: #F3F8FC;
+  --torkq-border-light: #E2EBE6;
+
+  /* Text Colors */
+  --torkq-ink-dark: #0B1C15;
+  --torkq-ink-primary: #0D1E17;
+  --torkq-ink-muted: #4A5E56;
+  --torkq-text-on-dark: #FFFFFF;
+  --torkq-text-on-dark-secondary: #D1E8DF;
+  --torkq-text-on-dark-muted: #B5CCC2;
+  --torkq-text-on-dark-subtle: #8DA99D;
+
+  /* Semantic Status (always pair with icon + text label) */
+  --torkq-status-allowed: #B9F54B;
+  --torkq-status-masked: #B9F54B;
+  --torkq-status-flagged: #FCD34D;
+  --torkq-status-blocked: #FDA4AF;
+
+  /* Radii */
+  --torkq-radius-sm: 0.5rem;
+  --torkq-radius-md: 0.75rem;
+  --torkq-radius-lg: 1rem;
+  --torkq-radius-full: 9999px;
+
+  /* Motion */
+  --torkq-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --torkq-duration-micro: 180ms;
+  --torkq-duration-section: 550ms;
+}
